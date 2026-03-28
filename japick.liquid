@@ -1,0 +1,84 @@
+<script>
+(function() {
+  function toggleJapi(targetType) {
+
+    //Cliente
+    const secCliente = document.getElementById('seccion-cliente');
+    const secClienteBtn = document.getElementById('cliente_btn');
+    //Proveedor
+    const secProveedor = document.getElementById('seccion-proveedor');
+    const secProveedorBtn = document.getElementById('proveedor_btn');
+    const secBuscamos = document.querySelectorAll('.seccion-proveedor-buscamos');
+    const secContactanos = document.getElementById('seccion-proveedor-contactanos');
+    //Inicio
+    const secInicio = document.getElementById('Imagen_Inicial');
+    const textoInicio = document.getElementById('texto_inicio');
+    const isBtnInicio = document.getElementById('inicio_btn');
+
+
+    const sections = {
+      sectionInicio: [secInicio, textoInicio, isBtnInicio],
+      sectionCliente: [secCliente, secClienteBtn],
+      sectionProveedor: [secProveedor, secProveedorBtn, secContactanos]
+    }
+
+    for (const key in sections) {
+      sections[key].forEach(el => {
+        if (el) el.style.display = 'none';
+      });
+    }
+
+    // Mostrar lo que corresponde
+    if (targetType === 'cliente' && secCliente) {
+      sections.sectionCliente.forEach(el => el.style.display = 'block');
+      secCliente.scrollIntoView({ behavior: 'smooth' });
+    } 
+    else if (targetType === 'proveedor' && secProveedor) {
+      sections.sectionProveedor.forEach(el => el.style.display = 'block');
+      secBuscamos.forEach(el => el.style.display = 'block');
+      secProveedor.scrollIntoView({ behavior: 'smooth' });
+    }
+    else if (targetType === 'inicio' && secInicio) {
+      sections.sectionInicio.forEach(el => el.style.display = 'block');
+      secInicio.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+
+    const isBtnCliente = e.target.closest('#boton-cliente');
+    const isBtnProveedor_cliente = e.target.closest('#boton-cliente-proveedor');
+
+    const isBtnProveedor = e.target.closest('#boton-proveedor');
+    const isBtnCliente_proveedor = e.target.closest('#boton-proveedor-cliente');
+
+    const isBtnBack = e.target.closest('#back_inicio_cliente');
+    const isBtnBack2 = e.target.closest('#back_inicio_proveedor');
+
+    if (isBtnCliente || isBtnProveedor_cliente) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleJapi('cliente');
+    }else if (isBtnProveedor || isBtnCliente_proveedor) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleJapi('proveedor');
+    }else if (isBtnBack || isBtnBack2) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleJapi('inicio');
+    }
+  }, true); 
+})();
+</script>
+
+<style>
+  #seccion-cliente, 
+  #cliente_btn,
+  #seccion-proveedor, 
+  #proveedor_btn,
+  .seccion-proveedor-buscamos, 
+  #seccion-proveedor-contactanos {
+    display: none;
+  }
+</style>
